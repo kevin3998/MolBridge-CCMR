@@ -1,0 +1,14 @@
+{
+  "adapter": {
+    "path": "assets/models/adapter/epoch_003.safetensors",
+    "sha256": "b3d9b01f6fcf40a53428db47cf67ac72adcb25dcbee9a90855081fc6e9db2d30"
+  },
+  "model": {
+    "path": "assets/models/model_weights.sha256",
+    "sha256": "5dea95c87061b12124dd01de5539ccebfef8a1f173d171d8aad4cc234aef83d4"
+  },
+  "model_config": {
+    "path": "assets/models/Intern-S2-Preview/config.json",
+    "sha256": "14943b1574b2467db8e1e2474d9f84a0e09e67ba296f9e7a14de877de8f84767"
+  }
+}

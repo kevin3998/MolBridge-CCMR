@@ -1,0 +1,74 @@
+schema_version: 1
+status: language_interface_smoke_pass
+package: molbridge_interns2
+model:
+  repo_id: internlm/Intern-S2-Preview
+  model_root: assets/models/Intern-S2-Preview
+  architecture: InternS2PreviewForConditionalGeneration
+  model_type: intern_s2_preview
+  text_model_type: qwen3_5_moe_text
+  hidden_size: 2048
+  num_hidden_layers: 40
+  vocab_size: 251392
+  max_position_embeddings: 262144
+  dtype: bfloat16
+  frozen: true
+  local_files_only: true
+  trust_remote_code: true
+  use_cache: false
+  tokenizer_class: InternS1Tokenizer
+  chatml_token_ids:
+    im_start: 248045
+    im_end: 248046
+  runtime:
+    transformers_config_version: 5.2.0
+    compatibility_verified: true
+    tested_transformers: 5.5.4
+    tested_torch: 2.8.0+cu128
+    tested_python: '3.10'
+    attention_implementation: eager
+    experts_implementation: eager
+adapter:
+  input_dim: 768
+  bottleneck_dim: 2048
+  output_dim: 2048
+  dropout: 0.1
+  mixer_depth: 0
+  parameter_count: 5779200
+  token_count: 16
+  level_counts: [8, 6, 2]
+  checkpoint: null
+material_system:
+  molecular_inputs_embeds_shape: [16, 2048]
+outputs:
+  checkpoint_root: stages/interns2/stage2/checkpoints
+  result_root: docs/results/language_alignment/interns2_preview_35b
+capability:
+  stage2_quality_gate: blocked
+  gpu_inference_verified: true
+  training_entry_ready: true
+  semantic_readout_ready: false
+training:
+  seed: 42
+  epochs: 3
+  global_effective_batch_size: 128
+  microbatch_size: 32
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0002
+  betas: [0.9, 0.95]
+  weight_decay: 0.01
+  warmup_fraction: 0.03
+  preference_loss_coefficient: 0.5
+  language_loss_reduction: per_record_assistant_mean
+  batch_order_strategy: balanced_task_interleaver_v1
+  checkpoint_every_optimizer_steps: 10
+  fast_kernels:
+    flash_linear_attention: 0.5.2
+    causal_conv1d: 1.7.0
+
+language_input:
+  enable_thinking: false
+  template: model_chat_template
+  padding_side: right
+  masked_readout_slots: compact_preserving_active_position_ids
+  hidden_readout: last_active_normalized_language_hidden

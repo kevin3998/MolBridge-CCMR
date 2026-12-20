@@ -1,0 +1,134 @@
+{
+  "context": "A lithium metal full cell uses an NCM811 positive electrode and a lithium metal negative electrode. The base electrolyte is 1 M LiFSI in DME/TTE (0.25/0.75 mole fractions), at 298.2 K. The cell cycles between 3.0 and 4.7 V.",
+  "objective": "Prioritize small-fraction electrolyte additives likely to sustain stable cycling and capacity retention by limiting detrimental reactions at the positive electrode.",
+  "paraphrases": [
+    {
+      "id": "H",
+      "context": "Application context: determine whether the NCM811/lithium-metal full cell can cycle stably between 3.0 and 4.7 V. NCM811 serves as positive electrode and interaction target, while lithium metal serves as negative electrode. At 298.2 K, use electrolyte containing 1 M LiFSI in DME/TTE (mole fractions 0.25/0.75). Review"
+    },
+    {
+      "id": "I",
+      "context": "Application context: at 298.2 K use 1 M LiFSI in DME and TTE at respective mole fractions 0.25 and 0.75. The full cell consists of an NCM811 positive electrode and a lithium metal negative electrode. Set NCM811 as the interaction target and evaluate stable cycling between 3.0 and 4.7 V. Use the stated context for the assessment."
+    },
+    {
+      "id": "W01",
+      "context": "Application context: Assess stable cycling from 3.0 V to 4.7 V. The full cell uses NCM811 as positive and target, with a Li metal negative. The electrolyte is 1 M LiFSI in DME/TTE, mole fractions 0.25/0.75, at 298.2 K. Use this context. Base the assessment of the supplied structure on the information given here."
+    },
+    {
+      "id": "W02",
+      "context": "Application setting: The objective is cycling stability between 3.0 and 4.7 V. The formulation at 298.2 K is 1 M LiFSI in DME and TTE, at mole fractions 0.25 and 0.75 respectively. The full cell uses NCM811 as positive and target, with a Li metal negative. Use this context. Use the stated context for evaluating the supplied molecule."
+    },
+    {
+      "id": "W03",
+      "context": "Assessment context: In the full cell, target the NCM811 positive electrode paired with a Li metal negative. Evaluate whether the cell can cycle stably over 3.0-4.7 V. Maintain 298.2 K with an electrolyte of 1 M LiFSI in DME/TTE (0.25/0.75 mole fractions). Base the assessment of the supplied structure on the information given here. Review"
+    },
+    {
+      "id": "W04",
+      "context": "Consider the following setting. In the full cell, target the NCM811 positive electrode paired with a Li metal negative. At 298.2 K use 1 M LiFSI in DME and TTE with respective mole fractions 0.25 and 0.75. The question concerns stable cycling within the 3.0-4.7 V window. Base the assessment of the supplied structure on the information given here."
+    },
+    {
+      "id": "W05",
+      "context": "Context for evaluation: At 298.2 K use 1 M LiFSI in DME and TTE with respective mole fractions 0.25 and 0.75. Assess stable cycling from 3.0 V to 4.7 V. Target the NCM811 positive electrode in a full cell paired with a lithium metal negative electrode. Use the information given above as the context for evaluating the molecular structure supplied below."
+    },
+    {
+      "id": "W06",
+      "context": "Study context: The electrolyte is 1 M LiFSI in DME/TTE, mole fractions 0.25/0.75, at 298.2 K. Target the NCM811 positive electrode in a full cell paired with a lithium metal negative electrode. The objective is cycling stability between 3.0 and 4.7 V. Review. Base the assessment of the supplied structure on the information given here."
+    },
+    {
+      "id": "W08",
+      "context": "Application setting: The question concerns stable cycling within the 3.0-4.7 V window. Maintain 298.2 K with an electrolyte of 1 M LiFSI in DME/TTE (0.25/0.75 mole fractions). In this full cell NCM811 is positive and the target, and metallic lithium is negative. Review. Base the assessment of the supplied structure on the information given here."
+    },
+    {
+      "id": "W10",
+      "context": "Consider the following setting. The full cell uses NCM811 as positive and target, with a Li metal negative. At 298.2 K use 1 M LiFSI in DME and TTE with respective mole fractions 0.25 and 0.75. The objective is cycling stability between 3.0 and 4.7 V. Review. Base the assessment of the supplied structure on the information given here."
+    },
+    {
+      "id": "W11",
+      "context": "Context for evaluation: The electrolyte is 1 M LiFSI in DME/TTE, mole fractions 0.25/0.75, at 298.2 K. Evaluate whether the cell can cycle stably over 3.0-4.7 V. In the full cell, target the NCM811 positive electrode paired with a Li metal negative. Review. Use the stated context for evaluating the supplied molecule."
+    },
+    {
+      "id": "W12",
+      "context": "Study context: The formulation at 298.2 K is 1 M LiFSI in DME and TTE, at mole fractions 0.25 and 0.75 respectively. In the full cell, target the NCM811 positive electrode paired with a Li metal negative. The question concerns stable cycling within the 3.0-4.7 V window. Review. Use the stated context for evaluating the supplied molecule."
+    },
+    {
+      "id": "W15",
+      "context": "Context for evaluation: The full-cell pairing is NCM811 positive and metallic lithium negative, with NCM811 as the target. At 298.2 K the electrolyte contains 1 M LiFSI in 0.25-mole-fraction DME and 0.75-mole-fraction TTE. Assess cycling stability over 3.0-4.7 V. Keep the assessment within this context."
+    },
+    {
+      "id": "W17",
+      "context": "Application context: The cell uses 1 M LiFSI at 298.2 K; DME and TTE have mole fractions 0.25 and 0.75, respectively. This full cell pairs a Li metal negative with the target NCM811 positive electrode. Evaluate stability during 3.0-4.7 V cycling. Review. Use the information given above as the context for evaluating the molecular structure supplied below."
+    },
+    {
+      "id": "W18",
+      "context": "Application setting: Ask whether 3.0-4.7 V cycling is stable. The full cell has a Li metal negative and targets its NCM811 positive. The cell uses 1 M LiFSI at 298.2 K; DME and TTE have mole fractions 0.25 and 0.75, respectively. Review. Use the information given above as the context for evaluating the molecular structure supplied below."
+    },
+    {
+      "id": "W22",
+      "context": "Study context: Use DME at mole fraction 0.25 and TTE at 0.75 with 1 M LiFSI, at 298.2 K. Ask whether 3.0-4.7 V cycling is stable. The full-cell pairing is NCM811 positive and metallic lithium negative, with NCM811 as the target. Base the assessment of the supplied structure on the information given here."
+    },
+    {
+      "id": "E",
+      "context": "Application context: stable operation during cycling from 3.0 V to 4.7 V is the goal for this NCM811/lithium-metal full cell. Target the NCM811 positive electrode; the negative electrode is Li metal. The electrolyte contains 1 M LiFSI in DME/TTE at mole fractions 0.25/0.75 and 298.2 K. Use this context."
+    },
+    {
+      "id": "F",
+      "context": "Application context: evaluate whether an NCM811-Li full cell cycles stably within 3.0-4.7 V. Its positive electrode and interaction target are NCM811, and its negative electrode is metallic lithium. At 298.2 K use 1 M LiFSI with DME/TTE mole fractions of 0.25 and 0.75. Base the assessment on the provided conditions alone."
+    },
+    {
+      "id": "G",
+      "context": "Application context: consider stable cycling over a 3.0-4.7 V range in an NCM811-Li full cell. The positive electrode and interaction target are NCM811; the negative electrode is Li metal. The formulation at 298.2 K contains 1 M LiFSI in DME/TTE, with mole fractions of 0.25 and 0.75. Read this context carefully."
+    },
+    {
+      "id": "J",
+      "context": "Application context: the NCM811 positive electrode is the interaction target in a full cell with a metallic lithium negative electrode. The electrolyte is 1 M LiFSI in DME/TTE (mole fractions 0.25/0.75) at 298.2 K. Assess cycling stability over the voltage interval from 3.0 V to 4.7 V. Base the assessment on the provided conditions alone."
+    },
+    {
+      "id": "W07",
+      "context": "Application context: Evaluate whether the cell can cycle stably over 3.0-4.7 V. In this full cell NCM811 is positive and the target, and metallic lithium is negative. The formulation at 298.2 K is 1 M LiFSI in DME and TTE, at mole fractions 0.25 and 0.75 respectively. Consider this. Use only the stated information as context."
+    },
+    {
+      "id": "W09",
+      "context": "Assessment context: The full cell uses NCM811 as positive and target, with a Li metal negative. Assess stable cycling from 3.0 V to 4.7 V. Maintain 298.2 K with an electrolyte of 1 M LiFSI in DME/TTE (0.25/0.75 mole fractions). Use this context. Base the assessment of the supplied structure on the information given here. Review"
+    },
+    {
+      "id": "W13",
+      "context": "Application context: Assess stable cycling from 3.0 V to 4.7 V. Target the NCM811 positive electrode in a full cell paired with a lithium metal negative electrode. The formulation at 298.2 K is 1 M LiFSI in DME and TTE, at mole fractions 0.25 and 0.75 respectively. Use this context. Use the stated context for evaluating the supplied molecule."
+    },
+    {
+      "id": "W14",
+      "context": "Consider the following setting. The full-cell pairing is NCM811 positive and metallic lithium negative, with NCM811 as the target. Ask whether 3.0-4.7 V cycling is stable. The solvent mole fractions are 0.25 DME and 0.75 TTE with 1 M LiFSI at 298.2 K. Review. Use the stated context for evaluating the supplied molecule."
+    },
+    {
+      "id": "W16",
+      "context": "Study context: Use DME at mole fraction 0.25 and TTE at 0.75 with 1 M LiFSI, at 298.2 K. Consider cycling stability between 3.0 and 4.7 V. This full cell pairs a Li metal negative with the target NCM811 positive electrode. Use this context. Use the information given above as the context for evaluating the molecular structure supplied below."
+    },
+    {
+      "id": "W19",
+      "context": "Assessment context: Assess cycling stability over 3.0-4.7 V. The solvent mole fractions are 0.25 DME and 0.75 TTE with 1 M LiFSI at 298.2 K. The full cell has a Li metal negative and targets its NCM811 positive. Consider this. For this assessment, consider the molecular structure supplied below within the context given in the preceding description. Review"
+    },
+    {
+      "id": "W20",
+      "context": "Consider the following setting. Assess the NCM811 positive side of this full cell with a lithium metal negative. Consider cycling stability between 3.0 and 4.7 V. At 298.2 K the electrolyte contains 1 M LiFSI in 0.25-mole-fraction DME and 0.75-mole-fraction TTE. Review. Use the stated context for evaluating the supplied molecule."
+    },
+    {
+      "id": "W21",
+      "context": "Context for evaluation: Assess the NCM811 positive side of this full cell with a lithium metal negative. Use DME at mole fraction 0.25 and TTE at 0.75 with 1 M LiFSI, at 298.2 K. Evaluate stability during 3.0-4.7 V cycling. Use this context. Use the information given above as the context for evaluating the molecular structure supplied below."
+    },
+    {
+      "id": "W23",
+      "context": "Application context: The cell uses 1 M LiFSI at 298.2 K; DME and TTE have mole fractions 0.25 and 0.75, respectively. The full-cell pairing is NCM811 positive and metallic lithium negative, with NCM811 as the target. Assess cycling stability over 3.0-4.7 V. Consider this. Use only the stated information as context."
+    },
+    {
+      "id": "W24",
+      "context": "Application setting: Consider cycling stability between 3.0 and 4.7 V. This full cell pairs a Li metal negative with the target NCM811 positive electrode. The solvent mole fractions are 0.25 DME and 0.75 TTE with 1 M LiFSI at 298.2 K. Review. For this assessment, consider the molecular structure supplied below within the context given in the preceding description."
+    },
+    {
+      "id": "W25",
+      "context": "Assessment context: Evaluate stability during 3.0-4.7 V cycling. At 298.2 K the electrolyte contains 1 M LiFSI in 0.25-mole-fraction DME and 0.75-mole-fraction TTE. This full cell pairs a Li metal negative with the target NCM811 positive electrode. Use this context. Use the stated context for evaluating the supplied molecule. Review"
+    },
+    {
+      "id": "W26",
+      "context": "Consider the following setting. The full cell has a Li metal negative and targets its NCM811 positive. Ask whether 3.0-4.7 V cycling is stable. At 298.2 K the electrolyte contains 1 M LiFSI in 0.25-mole-fraction DME and 0.75-mole-fraction TTE. Base the assessment of the supplied structure on the information given here."
+    }
+  ]
+}

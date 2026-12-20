@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "stage": "route_b_stage1b_v2_execution_reference",
+  "source_commit": "43a6eb068cc9a2319bd7ec0198c81dab43be7e9e",
+  "seed": 17,
+  "per_gpu_batch_size": 64,
+  "precision": "bf16",
+  "validation_batch_count": 390,
+  "validation_last_batch_size": 49,
+  "timings_seconds_per_batch": {
+    "collate": 0.02803,
+    "host_to_gpu": 0.000689,
+    "forward": 2.702816,
+    "backward": 0.955512,
+    "complete_step": 3.68,
+    "correct_gine": 0.004569,
+    "corrupted_gine": 0.00429
+  },
+  "diagnostics": {
+    "approximate_kernel_launches_per_step": 216000,
+    "approximate_stream_synchronizations_per_step": 35000,
+    "approximate_scalar_extractions_per_step": 39000
+  },
+  "candidate_library_accessed": false,
+  "sealed_data_accessed": false,
+  "formal_resume_prohibited": true
+}

@@ -1,0 +1,9 @@
+molecular_encoder:
+  type: moleculestm_graph_info_nce
+  checkpoint_path: assets/models/stage1/encoder/molecule_model.pth
+  expected_sha256: c1603ca331c30e9448107fdf3a6d2ca92635e84443de4ae8e48e4d6fa90ac1a2
+  num_layers: 5
+  hidden_dim: 300
+  pooling: mean
+  freeze: true
+  max_atoms: 256

@@ -1,0 +1,38 @@
+defaults:
+  - encoder_moleculestm.yaml
+
+architecture:
+  hidden_dim: 768
+  attention_heads: 12
+  ffn_dim: 3072
+  dropout: 0.1
+  local_layers: 3
+  relation_layers: 1
+  cross_level_layers: 1
+  cross_level_gate_initial: 0.1
+
+queries:
+  atom: 8
+  motif: 6
+  global: 2
+
+fusion:
+  input_dim: 300
+  output_dim: 768
+  encoder_states: 6
+  motif_pooling: [mean, max]
+  global_pooling: [mean, max]
+
+motif:
+  max_motifs: 512
+  truncate: false
+  relation_features: [jaccard_overlap, bond_adjacent, left_contains_right, right_contains_left]
+  source_mask_is_model_input: false
+  target_window_size: 6
+  target_window_schedule: canonical_hash_epoch_rotation
+  slot_contrastive_temperature: 0.1
+
+output:
+  token_count: 16
+  hidden_dim: 768
+  level_order: [atom, motif, global]

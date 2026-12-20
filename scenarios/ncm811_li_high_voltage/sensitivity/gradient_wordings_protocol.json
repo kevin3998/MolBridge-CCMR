@@ -1,0 +1,18 @@
+{
+  "seed": 20261208,
+  "random_partitions": 64,
+  "sizes": [1, 2, 4, 8, 16],
+  "top_k": [10, 50, 100, 500, 1000],
+  "primary_metrics": ["query_cosine", "spearman", "kendall_tau_b", "top_100"],
+  "late_gain_tolerances": {
+    "query_cosine": 0.01,
+    "spearman": 0.005,
+    "kendall_tau_b": 0.01,
+    "top_100": 0.03
+  },
+  "criterion": "Improvement denotes all primary metrics having positive median paired gain from K=1 to K=16. A practical plateau through K=16 requires both K=4 to 8 and K=8 to 16 median gains to be at most the stated absolute tolerances. The operational shortlist target is median Top-100 overlap at least 0.90. All tolerances are diagnostic for the archived bank.",
+  "fixed_split": "Use the archived gradient query's original 16 wordings and the other 16 wordings from the existing C2 wording bank.",
+  "random_split": "For each seeded permutation of the 32 wordings, compare nested prefixes of sizes 1, 2, 4, 8, 16 from each disjoint 16-wording half. Report the median and 5th–95th percentiles across paired partitions as descriptive variability.",
+  "score": "Use the existing Taylor query with FP64 means and FP32 consensus gradient. Spearman and Kendall tau-b use raw scores with tied ranks. Top overlap is intersection divided by list size, with hash tie-breaking.",
+  "cost": "Two batch-one forward/backward passes per wording. Record synchronized per-wording wall times, model load time, and two-worker extraction wall time. Sequential estimates use medians of cumulative sampled per-wording times with the model already loaded."
+}

@@ -1,0 +1,55 @@
+determinism:
+  deterministic_algorithms: true
+  warn_only: false
+  cublas_workspace_config: ":4096:8"
+  evaluation_precision: float32
+  disable_tf32: true
+  float32_matmul_precision: highest
+  sdpa_backend: math
+  require_same_process_bitwise: true
+  require_cold_start_tensor_hash: true
+
+statistics:
+  bootstrap_unit: scaffold
+  bootstrap_draws: 10000
+  bootstrap_seed: 20260715
+  confidence_level: 0.95
+  quantile_interpolation: linear
+  relative_error_epsilon: 1.0e-12
+
+equivalence:
+  required_comparisons: [cpu_cuda, batch_single]
+  calibration_quantile: 0.999
+  calibration_safety_factor: 1.25
+  max_relative_frobenius_ceiling: 1.0e-5
+  exceedance_upper_bound: 0.001
+  fixture_rtol: 1.3e-6
+  fixture_atol: 1.0e-5
+
+assignment:
+  objectness_threshold: 0.5
+  normalized_margin_threshold: 0.10
+  minimum_coverage: 0.80
+  minimum_stratum_coverage: 0.70
+  minimum_stratum_samples: 200
+
+counterfactuals:
+  control_effect_fraction: 0.10
+  family_overlap: any_shared_atom
+  substitution_atom_count_tolerance: 1
+  shuffle_level_loss_ratio: 1.10
+  shuffle_all_loss_ratio: 1.20
+  preference_accuracy: 0.75
+  preference_auroc: 0.80
+  cross_molecule_std: 1.0e-3
+  normalized_composite_gain: 0.15
+
+sealed:
+  repo_id: molecularsets/moses
+  revision: dd7ed6ab38e23afd3ef5371d67939a1760bd8599
+  filename: data/test_scaffolds.csv
+  source_sha256: 8bc942dd807147e07b506151fe8675f58780ed8e494801b705c4bdadb3df3440
+  source_size_bytes: 9195363
+  selected_molecules: 25000
+  selection_order: canonical_smiles_sha256
+  access_requires_clean_worktree: true
