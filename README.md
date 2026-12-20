@@ -11,6 +11,7 @@ The NCM811∥Li example uses 1 M LiFSI in DME/TTE (0.25/0.75 mole fractions) at 
 The [data guide](data/README.md) describes the files, column definitions and units. The processed results can be inspected without installing the model.
 
 - [Complete rankings of 73,680 candidates](data/screening/rankings.csv.gz) and [primary top 100](data/screening/top100_k16.csv)
+- [All 32 cell descriptions and their individual rankings](data/reproducibility/description_rankings.csv), including the top three candidates and TDPU rank for each description
 - [Retrieval statistics for 64 random splits](data/reproducibility/summary.csv) and [individual comparisons](data/reproducibility/split_metrics.csv)
 - [Optimised structures and quantum-chemical results](data/quantum_chemistry/) for TDPU, Me₂-TDPU and the reference systems
 

@@ -5,7 +5,8 @@ These tables cover screening for suppression of detrimental positive-electrode r
 | Question | Start here | Manuscript |
 | --- | --- | --- |
 | Which compounds ranked highest? | [Top 100, primary K = 16](screening/top100_k16.csv) · [Top 100, K = 32](screening/top100_k32.csv) · [All 73,680 compounds](screening/rankings.csv.gz) | Figure 4 |
-| How stable were the rankings across descriptions? | [Random splits](reproducibility/summary.csv) · [Fixed sets](reproducibility/fixed_overlap.csv) | Figure 4 and Supplementary Tables S2–S3 |
+| Which candidates ranked highest for each wording? | [All 32 descriptions and individual results](reproducibility/description_rankings.csv) | Figure 4c, Supplementary Note 1 and Supplementary Fig. S1 |
+| How stable were the rankings across descriptions? | [Random splits](reproducibility/summary.csv) · [Fixed sets](reproducibility/fixed_overlap.csv) | Figure 4 and Supplementary Tables S1–S2 |
 | How did methylation affect binding and oxidation? | [Geometries](quantum_chemistry/geometries.csv) · [Binding energies](quantum_chemistry/binding.csv) · [Ionisation energies](quantum_chemistry/ionisation.csv) · [Fragment spin](quantum_chemistry/fragment_spin.csv) | Figure 5 |
 
 CSV files use UTF-8 and a header row. The full ranking is gzip-compressed. From this directory, run `gzip -dc screening/rankings.csv.gz > rankings.csv` to unpack it. Verify the distributed files with `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`.
@@ -28,6 +29,7 @@ Each [random permutation](reproducibility/groups.csv) of the 32 description IDs 
 
 | File in [reproducibility](reproducibility/) | Unit and interpretation |
 | --- | --- |
+| [description_rankings.csv](reproducibility/description_rankings.csv) | One row per description (K = 1). `Source ID` matches the scenario file. `Fixed set` assigns descriptions 1–16 to A and 17–32 to B. Each row gives the exact cell description and objective, the top three PubChem CIDs and the rank of TDPU (CID 564743). |
 | [groups.csv](reproducibility/groups.csv) | One row per half, including the fixed halves. The 16 IDs map to the registered [32 descriptions](../scenarios/ncm811_li_high_voltage/definition/ncm811_wordings_k32.json). |
 | [query_results.csv](reproducibility/query_results.csv) | One query per K, split and half. Includes the leading three CIDs, ranks of TDPU and CID 3853648, their signed score difference and estimated serial extraction time in seconds. |
 | [split_metrics.csv](reproducibility/split_metrics.csv) | One comparison per K and split. Query cosine, Spearman correlation and Kendall tau-b use paired queries. Rank correlations cover all 73,680 candidates. Each top-N overlap is the intersection size divided by N. |
