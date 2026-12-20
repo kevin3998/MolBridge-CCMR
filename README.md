@@ -6,6 +6,14 @@ MolBridge encodes each molecule as 16 ordered vectors of dimension 768. A frozen
 
 The NCM811∥Li example uses 1 M LiFSI in DME/TTE (0.25/0.75 mole fractions) at 298.2 K over 3.0–4.7 V. The objective is to limit detrimental reactions at the positive electrode. The score measures alignment with this objective. Cell performance requires separate validation.
 
+## Data availability
+
+The [data guide](data/README.md) describes the files, column definitions and units. The processed results can be inspected without installing the model.
+
+- [Complete rankings of 73,680 candidates](data/screening/rankings.csv.gz) and [primary top 100](data/screening/top100_k16.csv)
+- [Retrieval statistics for 64 random splits](data/reproducibility/summary.csv) and [individual comparisons](data/reproducibility/split_metrics.csv)
+- [Optimised structures and quantum-chemical results](data/quantum_chemistry/) for TDPU, Me₂-TDPU and the reference systems
+
 ## Start with the CPU tests
 
 Run all commands from the repository root. The synthetic tests require only Python and NumPy. They exercise packet validation, centroid construction, answer order, consensus, scoring, tie-breaking and the registered wording sets.
@@ -31,7 +39,7 @@ python -m unittest discover -s tests -v
 
 The research environment used Python 3.10.19 on Linux. Install `requirements.txt` for the query pipeline or `requirements-representation.txt` for the additional graph and chemistry packages. Match PyTorch to the CUDA runtime. The graph environment used torch-scatter 2.1.2 with PyTorch 2.8 and CUDA 12.8.
 
-The repository contains source, configurations, tests and a model checksum list. Supply the following resources separately for the full workflow.
+The repository contains source, configurations, tests, processed data and a model checksum list. Supply the following resources separately for the full workflow.
 
 ```text
 assets/

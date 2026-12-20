@@ -1,0 +1,8 @@
+system,donor_index,atom_i,atom_j,element_i,element_j,distance_angstrom,angle_deg
+TDPU_DME,7,23,31,H,O,1.95538,151.99
+TDPU_DME,10,24,31,H,O,1.93655,156.46
+TDPU_FSI-,7,23,30,H,N,1.99917,165.06
+TDPU_FSI-,10,24,36,H,O,2.05837,164.72
+Me2-TDPU_Li+,,4,36,N,Li,2.10522,
+DME_TTE,,2,32,O,H,2.17647,
+TDPU_Li+,,4,30,N,Li,2.13372,

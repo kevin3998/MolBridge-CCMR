@@ -1,0 +1,11 @@
+system,xyz,atoms,charge_e,multiplicity,minimum_frequency_cm-1,imaginary_modes
+TDPU,structures/TDPU.xyz,29,0,1,24.0227,0
+Me2-TDPU,structures/Me2-TDPU.xyz,35,0,1,22.062,0
+DME,structures/DME.xyz,16,0,1,,
+TDPU_DME,structures/TDPU_DME.xyz,45,0,1,13.4427,0
+Me2-TDPU_DME,structures/Me2-TDPU_DME.xyz,51,0,1,15.4459,0
+TDPU_FSI-,structures/TDPU_FSI-.xyz,38,-1,1,15.99,0
+Me2-TDPU_FSI-,structures/Me2-TDPU_FSI-.xyz,44,-1,1,16.5333,0
+TDPU_Li+,structures/TDPU_Li+.xyz,30,1,1,30.9842,0
+Me2-TDPU_Li+,structures/Me2-TDPU_Li+.xyz,36,1,1,23.3968,0
+DME_TTE,structures/DME_TTE.xyz,34,0,1,18.8223,0
