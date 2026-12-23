@@ -14,7 +14,9 @@ from .packets import sha256
 from .prompts import compiled_inputs
 from .wording_consensus import equal_weight_mean
 
-from .scoring import FORMAT, load_query, score_packets, sha256_bytes
+from .scoring import FORMAT, sha256_bytes
+# Preserve the historical import path for single-coordinate replay.
+from .scoring import load_query as load_query, score_packets as score_packets
 
 
 class FrozenTarget:
@@ -28,7 +30,7 @@ class FrozenTarget:
         self.adapter.requires_grad_(False)
         self.load_seconds = time.monotonic() - tick
 
-    def _condition(self, origin, prompt):
+    def _condition(self, origin, prompt, *, dual=False):
         embed = self.model.get_input_embeddings()
         head = self.model.get_output_embeddings()
         device = embed.weight.device
@@ -52,6 +54,12 @@ class FrozenTarget:
         ).last_hidden_state[0, -1]
         logits = head(hidden.to(device=head.weight.device)).float()
         margin = logits[positive] - logits[negative]
+        if dual:
+            gx, gz = torch.autograd.grad(margin, (input_packet, adapted))
+            if not all(torch.isfinite(t).all() for t in (margin, gx, gz)):
+                raise RuntimeError("Nonfinite dual-coordinate derivative")
+            return (margin.detach().float().item(), gx[0].float().cpu().numpy(),
+                    gz.float().cpu().numpy())
         gradient = torch.autograd.grad(margin, input_packet, retain_graph=False)[0][0]
         if not torch.isfinite(margin) or not torch.isfinite(gradient).all():
             raise RuntimeError("The scene target produced a nonfinite margin or gradient")
@@ -91,7 +99,7 @@ class FrozenTarget:
             raise ValueError("Nonfinite exact scene score")
         return result
 
-    def construct(self, origin, scenario, *, retain_orders=False):
+    def construct(self, origin, scenario, *, retain_orders=False, dual=False):
         objective = scenario.get("objective")
         wordings = scenario.get("paraphrases")
         if not isinstance(objective, str) or not objective.strip():
@@ -119,6 +127,7 @@ class FrozenTarget:
         if len({tuple(item) for pair in token_sequences for item in pair}) != 2 * len(wordings):
             raise ValueError("Every registered wording must have a unique token sequence")
 
+        adapted_orders = []
         order_gradients, order_margins = [], []
         gradients = []
         margins = []
@@ -127,10 +136,14 @@ class FrozenTarget:
             wording_margins = []
             for plan in plans:
                 with torch.enable_grad():
-                    margin, gradient = self._condition(origin, plan)
+                    if dual:
+                        margin, gradient, gz = self._condition(origin, plan, dual=True)
+                        adapted_orders.append(gz)
+                    else:
+                        margin, gradient = self._condition(origin, plan)
                 wording_margins.append(margin)
                 wording_gradients.append(gradient)
-            if retain_orders:
+            if retain_orders or dual:
                 order_gradients.append(wording_gradients)
                 order_margins.append(wording_margins)
             gradients.append(equal_weight_mean(wording_gradients))
@@ -142,7 +155,10 @@ class FrozenTarget:
         if not np.isfinite(gradient).all() or np.linalg.norm(gradient) == 0:
             raise RuntimeError("The scene target covector is invalid")
         return {
-            **({"orders": (np.stack(order_gradients), np.stack(order_margins))} if retain_orders else {}),
+            **({"adapted_orders": np.stack(adapted_orders).reshape(len(ids), 2, 16, 2048)}
+               if dual else {}),
+            **({"orders": (np.stack(order_gradients), np.stack(order_margins))}
+               if retain_orders or dual else {}),
             "origin": origin.copy(),
             "gradient": gradient,
             "intercept": mean_score,

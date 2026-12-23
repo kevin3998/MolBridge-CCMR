@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Offline entry point for the sequential dual-coordinate profile.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+cd "$root"
+py=${PYTHON:-python3}
+if [[ -x assets/runtime/python/bin/python ]]; then
+    py="$root/assets/runtime/python/bin/python"
+    export OPENSSL_CONF="$root/assets/runtime/python/ssl/openssl.cnf"
+    export HF_HOME="$root/assets/runtime/huggingface"
+fi
+export PYTHONPATH="$root/src:$root/assets/runtime/interns2-extra"
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 TOKENIZERS_PARALLELISM=false
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+module=ccmr
+case "${1-}" in
+    extract) module=ccmr.dual; shift ;;
+    parse) module=ccmr.interpret; shift ;;
+    diagnose) module=ccmr.diagnostics; shift ;;
+esac
+exec "$py" -u -m "$module" "$@"

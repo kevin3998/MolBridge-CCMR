@@ -6,7 +6,11 @@ MolBridge encodes each molecule as 16 ordered vectors of dimension 768. A frozen
 
 The NCM811∥Li example uses 1 M LiFSI in DME/TTE (0.25/0.75 mole fractions) at 298.2 K over 3.0–4.7 V. The objective is to limit detrimental reactions at the positive electrode. The score measures alignment with this objective. Cell performance requires separate validation.
 
-## Data availability
+## Screen with CCMR
+
+The [main workflow](docs/ccmr.md) uses two gradients of the same objective, one at the input of the frozen adapter and one at its output. `scripts/ccmr` runs the 16-description NCM811∥Li screen by default. It also accepts open functional goals and explicit electronic constraints. See the guide for the additional frozen indices, model files and replay commands.
+
+## Data availability for the original single-coordinate study
 
 The [data guide](data/README.md) describes the files, column definitions and units. The processed results can be inspected without installing the model.
 
@@ -17,12 +21,12 @@ The [data guide](data/README.md) describes the files, column definitions and uni
 
 ## Start with the CPU tests
 
-Run all commands from the repository root. The synthetic tests require only Python and NumPy. They exercise packet validation, centroid construction, answer order, consensus, scoring, tie-breaking and the registered wording sets.
+Run all commands from the repository root. The synthetic tests use NumPy and SciPy. They exercise packet validation, centroid construction, answer order, scoring, tie-breaking, gradient reuse, request routing and the registered wording sets.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install numpy
+python -m pip install numpy scipy
 export PYTHONPATH="$PWD/src"
 python -m unittest discover -s tests -v
 ```
@@ -56,7 +60,7 @@ assets/
 
 The candidate index contains one JSON object per molecule with `molecule_hash`, `pubchem_cid`, `canonical_smiles` and optional `scaffold_hash`. Each manifest shard specifies its relative path, SHA-256 digest and record count. PyTorch shards contain `molecule_hash` as byte vectors and `tokens` as FP32 tensors of shape `[N, 16, 768]`. See [packets.py](src/ccmr/packets.py).
 
-## Run the screening workflow
+## Replay the original single-coordinate workflow
 
 ### 1. Build the fixed space once
 
@@ -107,7 +111,7 @@ python -m ccmr.sensitivity analyze --gradients outputs/orders.npz \
 
 The analysis uses 64 seeded partitions of 32 wordings. Each partition compares disjoint groups of size 1, 2, 4, 8 and 16. The fixed split is reported separately from random-split statistics.
 
-## Reproduction scope
+## Reproduction scope of the original release
 
 The source release was checked against the 73,680-candidate library using saved queries and per-order gradients. The K=16 Top 100 CSV matched byte for byte. The K=32 Top 100 matched in identity and order, with a maximum absolute score difference below 1e-15. Median Top 100 overlaps across the five group sizes were 40.5%, 56.5%, 66.0%, 77.0% and 84.0%.
 
