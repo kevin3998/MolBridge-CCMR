@@ -1,74 +1,38 @@
-# Main CCMR workflow
+# MolBridge and CCMR
 
-Run `scripts/ccmr` from the project root. The default method is `ccmr-round1-v1`. It uses the fixed 73,680-molecule library, the frozen Intern-S2 model and the epoch 003 adapter. All results go into new directories. The original single-coordinate workflow remains available via `ccmr.gradient_query` and `ccmr.rank_gradient`.
+The workflow in Fig. 1 separates molecular representation from the choice of retrieval objective. The two routes operate on the same candidate identities and use different evidence to rank them.
 
-## Screen the registered battery objective
+## Molecular representation and alignment
 
-Expose exactly two available GPUs for fresh Intern-S2 extraction. The default screen uses the original set A of 16 NCM811∥Li descriptions and the positive-electrode objective. Use a new path for each run.
+[MolBridge](../src/molbridge/) encodes molecular structure as 16 ordered vectors of dimension 768. An [adapter](../src/molbridge_interns2/) maps them to 16 continuous inputs of dimension 2,048 for Intern-S2-Preview. The molecular encoder and language model remain frozen during adapter training. The [structural and alignment evaluations](../data/representation/) test what can be recovered from these inputs and how responses change when the molecular inputs are shuffled.
 
-```bash
-scripts/ccmr --output outputs/screen --top 0
-scripts/ccmr --bank outputs/screen/gradients.npz --output outputs/replay --top 0
-cmp outputs/screen/ranking.csv outputs/replay/ranking.csv
-```
+## Open-ended objectives
 
-Each description is processed sequentially with both answer orders. The same margin yields gradients with respect to the 16 × 768 packet and the 16 × 2048 adapter output. Average the gradients over orders and descriptions. Take the dot product of each gradient with its corresponding library matrix. Apply a population z-score to each score vector, add them with equal weight and standardize again. The two channels derive from the same model and margin. The score excludes explicit property predictions, quadratic projection and shared-direction suppression. Ties use ascending PubChem CID.
+For a given cell description and objective, the frozen language model evaluates suitability at the mean molecular representation. [CCMR](../src/ccmr/dual.py) differentiates the same suitability margin at the input and output of the adapter. It averages gradients over both answer orders and then across descriptions. Each direction scores the library in its own coordinates by a dot product. CCMR standardises the two score vectors over the library, combines them with equal weight and standardises the result. Ties are resolved by ascending PubChem CID.
 
-The default output contains the first 100 rows. `--top 0` exports the whole library. `run.json` records the effective request, descriptions, model and index fingerprints, query metadata, score columns via the linked CSV, times and output hash. A complete run has both `run.json` and `ranking.csv`. A bank can supply an exact subset of its descriptions only when the objective, IDs, context strings, backend and space agree.
+Two contexts are important when reading the results.
 
-## Change the request
+- The primary screen uses [set A](../scenarios/ncm811_li_high_voltage/definition/ncm811_wordings.json), 16 descriptions of the high-voltage NCM811∥Li cell. This gives the library ranking in Fig. 5 and the corresponding sample ranks in Fig. 3b,c.
+- The paired objective comparison in Fig. 3d,e uses [common cell descriptions](../configs/ccmr_goals.json) for cathode protection and reversible lithium plating and stripping. Each objective has its own gradients.
 
-```bash
-scripts/ccmr --objective 'Prioritize additives that reduce gas generation during cycling.' \
-  --output outputs/gas
-scripts/ccmr parse --text '提高锂金属沉积和剥离的可逆性' --output outputs/request.json
-scripts/ccmr --request outputs/request.json --output outputs/plating
-scripts/ccmr --constraints '{"I":[1,null],"A":[-1,null]}' --output outputs/property
-```
+The [direct evaluations](../data/objectives/) measure agreement with the same model. The property fit in Fig. 3f assesses how much of the score variation can be explained by five predicted properties. Neither the fit nor the explicit property scores enter the primary ranking.
 
-Create the parent directory before using `parse`. The local Qwen3-14B parser runs on one GPU. Inspect the saved goal and constraints for unfamiliar requests. `--text` combines parsing and retrieval and releases the parser before gradient extraction. `--objective` bypasses normalization and passes the functional text directly to the frozen model.
+## Explicit property constraints
 
-The saved positive-electrode goal uses set A for continuity with the registered screen. Other goals default to the common cell descriptions in [ccmr_goals.json](../configs/ccmr_goals.json). **Pass `--neutral` for both goals when comparing functions.** This fixes the same 16 descriptions for both objectives. Save separate gradients for each goal. The two known intents can be normalized to saved wording, so distinguish parser consistency from raw language robustness.
+The [request parser](../src/ccmr/interpret.py) identifies the properties, directions and thresholds. Where a threshold is omitted, CCMR uses the median predicted value for that property across the candidate library. Five independently trained predictors use two-dimensional and electronic features.
 
-For a custom background, supply a shared `--scenario` file with `paraphrases` entries containing `id` and `context`, and pass each goal via `--objective`. A scenario used alone must also include its own `objective`.
+[Property scoring](../src/ccmr/properties.py) combines predictions with paired out-of-fold residuals from 1,278 calibration molecules. Local weights give more influence to calibration molecules with similar predicted properties. The resulting score estimates the probability of satisfying all requested constraints. The [benchmark tables](../data/properties/) compare selections with computational reference values.
 
-### Explicit electronic properties
+The [entry point](../src/ccmr/__main__.py) also accepts mixed requests. This exploratory option was not used for the electrolyte screen or the explicit property benchmarks.
 
-A structured request has `goal` (string or null) and `code` (object). Each explicit constraint takes a direction, +1 for higher or −1 for lower, and a threshold in eV. A null threshold uses the candidate median.
+## Code map
 
-| Key | Quantity in the model's sign convention |
+| Path | Contents |
 | --- | --- |
-| F | FSI⁻ affinity, negative of binding energy |
-| L | Li⁺ affinity, negative of binding energy |
-| I | Vertical gas-phase ionization energy |
-| A | Vertical gas-phase electron affinity |
-| S | Neutral THF stabilization, negative of transfer energy |
+| [configs](../configs/) | Representation, alignment and retrieval settings |
+| [src/molbridge_ungrouped](../src/molbridge_ungrouped/) | Ungrouped representation control |
+| [src/ccmr](../src/ccmr/) | Library handling, prompts, gradients, ranking and diagnostics |
+| [scenarios](../scenarios/ncm811_li_high_voltage/) | Cell descriptions and wording partitions |
+| [tests](../tests/) | Synthetic checks for the public code |
 
-For a pure property request the CPU ranks the joint probability based on local calibration residuals. The product of marginal probabilities is exported alongside it as a baseline. FSI⁻ estimates use the method-sensitive GFN2 proxy. Combining an explicit constraint with a functional goal invokes exploratory scoring, multiplying the joint probability by the ascending average rank of the dual score divided by N + 1. These scores have different interpretations from the functional screen.
-
-## Check sensitivity and property contributions
-
-```bash
-scripts/ccmr extract \
-  --scenario scenarios/ncm811_li_high_voltage/definition/ncm811_wordings_k32.json \
-  --output outputs/bank.npz
-scripts/ccmr --bank outputs/bank.npz --top 0 --output outputs/set_a
-scripts/ccmr diagnose --bank outputs/bank.npz --run outputs/set_a --output outputs/check
-```
-
-The main ranking still uses set A. Diagnostics evaluate one fixed and 64 seeded random disjoint pairs for K = 1 and 16. They also fit the full ranking scores to five predicted properties, their squares and pairwise products with an intercept. The residual measures variation outside this fitted basis. It cannot establish a molecular mechanism. Diagnostics write separate files and leave the ranking unchanged.
-
-## Frozen resources and replay
-
-The entry point prefers the project runtime under `assets/runtime/python`. Otherwise it uses `PYTHON` or `python3`. The reference extraction uses the local `assets/runtime/interns2-extra` packages (causal-conv1d 1.7.0 and FLA 0.5.2). Changing kernels can shift rankings. Archive the original gradient bank for CPU replay and inspect the recorded backend before comparing fresh runs.
-
-The model files and large arrays are stored separately from Git. Use the original fixed space and candidate universe in `assets/molecular_space`, the original frozen backend, and the aligned indices in `assets/models/ccmr_v2`. The latter include `pack.npy`, `embedding.npy`, `library.csv` and `library_field.npz`. Only text parsing needs Qwen3-14B. No experimental branch is needed at runtime.
-
-```bash
-sha256sum -c configs/ccmr_v2.sha256
-sha256sum -c configs/property_features.sha256
-PYTHONPATH=src python -m ccmr.rebuild_field --output outputs/rebuilt.npz
-cmp assets/models/ccmr_v2/library_field.npz outputs/rebuilt.npz
-```
-
-Use a trusted environment with scikit-learn 1.7.2 and joblib 1.5.3 to rebuild the property index. The five frozen models use the cached descriptors and retain the 1,280 out-of-fold training predictions. Rebuilding leaves the installed index in place. Routine screens check the candidate table and response index, and `--verify-index` also hashes both large matrices.
+The workflow uses trained models and precomputed arrays held separately from this repository. The [result tables](../data/README.md) contain ranks, measurements and summary statistics for inspection without those resources.

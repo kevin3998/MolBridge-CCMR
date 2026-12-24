@@ -1,0 +1,9 @@
+Level,Metric,Seed 17,Seed 23,Seed 42,Mean ± SD
+Atom,Atom count MAE,0.97363,0.96505,0.97312,0.97060 ± 0.00481
+Bond,Bond count MAE,0.76488,0.77187,0.79268,0.77648 ± 0.01446
+Motif,Motif count MAE,0.25307,0.26050,0.24983,0.25447 ± 0.00547
+Motif,Coverage MAE,0.01947,0.02008,0.01965,0.01973 ± 0.00031
+Motif,"Dominant size bin, macro-F1",0.59125,0.60713,0.59792,0.59877 ± 0.00798
+Global,Fingerprint positive-bit F1,0.85277,0.85264,0.85349,0.85297 ± 0.00046
+Global,Fingerprint Tanimoto similarity,0.74455,0.74423,0.74558,0.74479 ± 0.00071
+Global,Graph preference accuracy,0.99100,0.99156,0.99169,0.99142 ± 0.00036

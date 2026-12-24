@@ -1,0 +1,9 @@
+Attribute,Morgan fingerprint R²,Morgan fingerprint MAE,Pooled MoleculeSTM R²,Pooled MoleculeSTM MAE,MolBridge R²,MolBridge MAE
+Atom count,0.871,1.111,0.901,0.957,0.944,0.721
+Bond count,0.872,1.269,0.908,1.051,0.947,0.810
+BRICS fragments,0.864,0.482,0.885,0.443,0.964,0.251
+Ring systems,0.815,0.226,0.883,0.173,0.943,0.125
+Heteroatom neighbourhoods,0.865,0.498,0.930,0.356,0.961,0.266
+Molecular weight (Da),0.854,16.470,0.872,15.122,0.937,10.725
+TPSA (Å²),0.844,6.689,0.890,5.589,0.961,3.323
+logP,0.823,0.461,0.889,0.364,0.961,0.218

@@ -1,0 +1,11 @@
+Metric,Value
+Number of molecules,73680
+R squared,0.2245832387419466
+Residual variance fraction,0.7754167612580534
+Molecules in each top 1%,737
+Shared top 1%,157
+Overlap fraction,0.2130257801899593
+Fitted score at cutoff,1.186590369228388
+CCMR score at cutoff,2.447105315417299
+X width,0.125
+Y width,0.1875

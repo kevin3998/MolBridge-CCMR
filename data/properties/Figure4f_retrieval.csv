@@ -1,0 +1,4 @@
+panel,task,n_candidates,valid_reference,slots,hits_2D,missing_2D,rate_2D,hits_full,missing_full,rate_full,extra_hits,gain_pp
+AI,EA + IE,1800,1798,320,301,1,94.0625,319,0,99.6875,18,5.625
+IS,IE + THF,1800,1800,320,295,0,92.1875,313,0,97.8125,18,5.625
+AS,EA + THF,1800,1799,320,302,0,94.375,312,0,97.5,10,3.125

@@ -1,0 +1,7 @@
+system,initial_conformer,selected,electronic_energy_Ha,selected_minimum_frequency_cm_1,selected_imaginary_modes
+TDPU,1,False,-1118.69754481,,
+TDPU,2,True,-1118.6975711,24.0227,0
+TDPU,3,False,-1118.69753429,,
+Me2-TDPU,1,True,-1197.28529267,22.062,0
+Me2-TDPU,2,False,-1197.28521869,,
+Me2-TDPU,3,False,-1197.28252004,,

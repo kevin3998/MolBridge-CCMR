@@ -1,0 +1,16 @@
+panel,task,method,hits,slots,hit_rate_percent
+AI,EA + IE,MoleculeSTM,83,320,25.9375
+AI,EA + IE,Best single,160,320,50.0
+AI,EA + IE,Chemical rules,297,320,92.8125
+AI,EA + IE,Rank averaging,318,320,99.375
+AI,EA + IE,CCMR,319,320,99.6875
+IS,IE + THF,MoleculeSTM,80,320,25.0
+IS,IE + THF,Best single,160,320,50.0
+IS,IE + THF,Chemical rules,200,320,62.5
+IS,IE + THF,Rank averaging,313,320,97.8125
+IS,IE + THF,CCMR,313,320,97.8125
+AS,EA + THF,MoleculeSTM,84,320,26.25
+AS,EA + THF,Best single,160,320,50.0
+AS,EA + THF,Chemical rules,224,320,70.0
+AS,EA + THF,Rank averaging,313,320,97.8125
+AS,EA + THF,CCMR,312,320,97.5
